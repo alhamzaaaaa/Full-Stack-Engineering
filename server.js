@@ -8,7 +8,6 @@ import authMiddleware from "./middleware/authMiddleware.js";
 import authorizeRole from "./middleware/authorizeRole.js";
 import connectDB from "./config/db.js";
 import User from "./models/User.js";
-import Task from "./models/Task.js";
 import cookieParser from "cookie-parser";
 import bcrypt from "bcrypt";
 import { registerSchema } from "./validators/authSchemas.js"

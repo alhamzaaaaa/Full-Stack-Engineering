@@ -200,9 +200,7 @@ const completeTaskWithCounter = async (taskId, userId) => {
             userId,
             session
         );
-        
-
-
+       
         await session.commitTransaction();
         return task;
     } catch (error) {
