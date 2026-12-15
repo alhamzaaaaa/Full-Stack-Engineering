@@ -1,37 +1,29 @@
 import { useState } from "react";
 
-function App() {
+function Counter() {
     const [count, setCount] = useState(0);
 
-    function handleDirectUpdate() {
-        setCount(count + 1);
-        setCount(count + 1);
-        setCount(count + 1);
-    }
+    return (
+        <button onClick={() => setCount((prev) => prev + 1)}>
+            Counter: {count}
+        </button>
+    );
+}
 
-    function handleFunctionalUpdate() {
-        setCount((previousCount) => previousCount + 1);
-        setCount((previousCount) => previousCount + 1);
-        setCount((previousCount) => previousCount + 1);
-    }
+function Message() {
+    return <h2>Hello!</h2>;
+}
+
+function App() {
+    const [showCounter, setShowCounter] = useState(true);
 
     return (
         <main>
-            <h1>State Snapshots & Queued Updates</h1>
-
-            <h2>Count: {count}</h2>
-
-            <button onClick={handleDirectUpdate}>
-                Direct Update (+3)
+            <button onClick={() => setShowCounter((prev) => !prev)}>
+                Toggle Component
             </button>
 
-            <button onClick={handleFunctionalUpdate}>
-                Functional Update (+3)
-            </button>
-
-            <button onClick={() => setCount(0)}>
-                Reset
-            </button>
+            {showCounter ? <Counter /> : <Message />}
         </main>
     );
 }
