@@ -20,7 +20,7 @@ function App() {
     return (
         <main>
             <button onClick={() => setShowCounter((prev) => !prev)}>
-                Toggle Componen
+                Toggle Component
             </button>
 
             {showCounter ? <Counter /> : <Message />}
