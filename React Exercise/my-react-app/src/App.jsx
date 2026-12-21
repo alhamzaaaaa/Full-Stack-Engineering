@@ -1,32 +1,46 @@
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 
 function App() {
     const [count, setCount] = useState(0);
-    const [name, setName] = useState("Hamza");
 
-    console.log("Component rendered");
+    const renderCount = useRef(0);
+    const inputRef = useRef(null);
 
-    useEffect(() => {
-        console.log("Effect executed");
+    renderCount.current += 1;
 
-        return () => {
-            console.log("Effect cleanup");
-        };
-    }, [count]);
+    console.log("Component rendered:", renderCount.current);
+
+    function incrementRef() {
+        renderCount.current += 1;
+
+        console.log("Ref updated:", renderCount.current);
+    }
+
+    function focusInput() {
+        inputRef.current.focus();
+    }
 
     return (
         <main>
-            <h1>useEffect Experiment</h1>
+            <h1>useRef Experiment</h1>
 
-            <h2>Count: {count}</h2>
-            <p>Name: {name}</p>
+            <h2>State Count: {count}</h2>
 
             <button onClick={() => setCount((prev) => prev + 1)}>
-                Increment Count
+                Increment State
             </button>
 
-            <button onClick={() => setName("Ameer")}>
-                Change Name
+            <button onClick={incrementRef}>
+                Increment Ref
+            </button>
+
+            <br />
+            <br />
+
+            <input ref={inputRef} placeholder="Enter something" />
+
+            <button onClick={focusInput}>
+                Focus Input
             </button>
         </main>
     );
