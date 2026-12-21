@@ -1,18 +1,32 @@
-import { useRef } from "react";
+import { useEffect, useState } from "react";
 
 function App() {
-    const inputRef = useRef(null);
+    const [count, setCount] = useState(0);
+    const [name, setName] = useState("Hamza");
 
-    function focusInput() {
-        inputRef.current.focus();
-    }
+    console.log("Component rendered");
+
+    useEffect(() => {
+        console.log("Effect executed");
+
+        return () => {
+            console.log("Effect cleanup");
+        };
+    }, [count]);
 
     return (
         <main>
-            <input ref={inputRef} placeholder="Enter your name" />
+            <h1>useEffect Experiment</h1>
 
-            <button onClick={focusInput}>
-                Focus Input
+            <h2>Count: {count}</h2>
+            <p>Name: {name}</p>
+
+            <button onClick={() => setCount((prev) => prev + 1)}>
+                Increment Count
+            </button>
+
+            <button onClick={() => setName("Ameer")}>
+                Change Name
             </button>
         </main>
     );
