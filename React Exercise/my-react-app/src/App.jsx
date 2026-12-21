@@ -1,29 +1,29 @@
-import { useState } from "react";
+import { useState, memo } from "react";
 
-function Counter() {
-    const [count, setCount] = useState(0);
+const Child = memo(function Child({ user }) {
+    console.log("Child rendered");
 
-    return (
-        <button onClick={() => setCount((prev) => prev + 1)}>
-            Counter: {count}
-        </button>
-    );
-}
-
-function Message() {
-    return <h2>Hellooo!</h2>;
-}
+    return <h2>Hello, {user.name}</h2>;
+});
 
 function App() {
-    const [showCounter, setShowCounter] = useState(true);
+    const [count, setCount] = useState(0);
+
+    const user = { name: "Hamza" };
+
+    console.log("Parent rendered");
 
     return (
         <main>
-            <button onClick={() => setShowCounter((prev) => !prev)}>
-                Toggle Component
+            <h1>Parent & Child Rendering</h1>
+
+            <h2>Count: {count}</h2>
+
+            <button onClick={() => setCount((prev) => prev + 1)}>
+                Increment
             </button>
 
-            {showCounter ? <Counter /> : <Message />}
+            <Child user={user} />
         </main>
     );
 }
