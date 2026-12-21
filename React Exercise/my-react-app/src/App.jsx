@@ -1,29 +1,29 @@
-import { useState, memo } from "react";
-
-const Child = memo(function Child({ user }) {
-    console.log("Child rendered");
-
-    return <h2>Hello, {user.name}</h2>;
-});
+import { useState } from "react";
 
 function App() {
-    const [count, setCount] = useState(0);
+    const [showAge, setShowAge] = useState(false);
+    const [age, setAge] = useState(22);
 
-    const user = { name: "Hamza" };
+    if (showAge) {
 
-    console.log("Parent rendered");
+        return (
+            <main>
+                <h1>Age: {age}</h1>
+
+                <button onClick={() => setShowAge(false)}>
+                    Hide Age
+                </button>
+            </main>
+        );
+    }
 
     return (
         <main>
-            <h1>Parent & Child Rendering</h1>
+            <h1>Age is hidden</h1>
 
-            <h2>Count: {count}</h2>
-
-            <button onClick={() => setCount((prev) => prev + 1)}>
-                Increment
+            <button onClick={() => setShowAge(true)}>
+                Show Age
             </button>
-
-            <Child user={user} />
         </main>
     );
 }
