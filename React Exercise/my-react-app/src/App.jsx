@@ -1,46 +1,25 @@
-import { useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 function App() {
-    const [count, setCount] = useState(0);
+    const [price, setPrice] = useState(100);
+    const [quantity, setQuantity] = useState(2);
 
-    const renderCount = useRef(0);
-    const inputRef = useRef(null);
-
-    renderCount.current += 1;
-
-    console.log("Component rendered:", renderCount.current);
-
-    function incrementRef() {
-        renderCount.current += 1;
-
-        console.log("Ref updated:", renderCount.current);
-    }
-
-    function focusInput() {
-        inputRef.current.focus();
-    }
+    const total = price * quantity;
 
     return (
         <main>
-            <h1>useRef Experiment</h1>
+            <h1>Derived State Experiment</h1>
 
-            <h2>State Count: {count}</h2>
+            <h2>Price: ₹{price}</h2>
+            <h2>Quantity: {quantity}</h2>
+            <h2>Total: ₹{total}</h2>
 
-            <button onClick={() => setCount((prev) => prev + 1)}>
-                Increment State
+            <button onClick={() => setPrice((prev) => prev + 50)}>
+                Increase Price
             </button>
 
-            <button onClick={incrementRef}>
-                Increment Ref
-            </button>
-
-            <br />
-            <br />
-
-            <input ref={inputRef} placeholder="Enter something" />
-
-            <button onClick={focusInput}>
-                Focus Input
+            <button onClick={() => setQuantity((prev) => prev + 1)}>
+                Increase Quantity
             </button>
         </main>
     );
