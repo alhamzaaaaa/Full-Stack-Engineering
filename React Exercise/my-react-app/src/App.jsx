@@ -1,28 +1,41 @@
-import { useEffect, useState } from "react";
+import "./App.css";
 
 function App() {
-    const [price, setPrice] = useState(100);
-    const [quantity, setQuantity] = useState(2);
+  const user = {
+    name: "Hamza",
+    role: "Full Stack Developer",
+    image: "https://i.pravatar.cc/150?img=12",
+  };
 
-    const total = price * quantity;
+  return <Dashboard user={user} />;
+}
 
-    return (
-        <main>
-            <h1>Derived State Experiment</h1>
+function Dashboard({ user }) {
+  return (
+    <section>
+      <h2>Dashboard</h2>
+      <Profile user={user} />
+    </section>
+  );
+}
 
-            <h2>Price: ₹{price}</h2>
-            <h2>Quantity: {quantity}</h2>
-            <h2>Total: ₹{total}</h2>
+function Profile({ user }) {
+  return (
+    <section>
+      <h3>Profile</h3>
+      <Avatar user={user} />
+    </section>
+  );
+}
 
-            <button onClick={() => setPrice((prev) => prev + 50)}>
-                Increase Price
-            </button>
-
-            <button onClick={() => setQuantity((prev) => prev + 1)}>
-                Increase Quantity
-            </button>
-        </main>
-    );
+function Avatar({ user }) {
+  return (
+    <div>
+      <img src={user.image} alt={user.name} width="80" />
+      <h4>{user.name}</h4>
+      <p>{user.role}</p>
+    </div>
+  );
 }
 
 export default App;
