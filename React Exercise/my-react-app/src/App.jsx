@@ -7,23 +7,29 @@ function App() {
     image: "https://i.pravatar.cc/150?img=12",
   };
 
-  return <Dashboard user={user} />;
+  return (
+    <Dashboard>
+      <Profile>
+        <Avatar user={user} />
+      </Profile>
+    </Dashboard>
+  );
 }
 
-function Dashboard({ user }) {
+function Dashboard({ children }) {
   return (
     <section>
       <h2>Dashboard</h2>
-      <Profile user={user} />
+      {children}
     </section>
   );
 }
 
-function Profile({ user }) {
+function Profile({ children }) {
   return (
     <section>
       <h3>Profile</h3>
-      <Avatar user={user} />
+      {children}
     </section>
   );
 }
